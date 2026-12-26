@@ -9,6 +9,8 @@
   <meta property="og:title" content="Git by Rail — Your year, by rail.">
   <meta property="og:description" content="52 carriages. 364 windows. A pixel train for your GitHub profile.">
   <meta property="og:image" content="https://kkm6744.github.io/git-by-rail/postcard.png">
+  <meta property="og:image:alt" content="A pixel train with glowing windows crossing a lake by moonlight.">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Git by Rail — Your year, by rail.</title>
   <link rel="icon" href="icon.svg">
   <link rel="stylesheet" href="style.css">
@@ -16,6 +18,7 @@
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="shareIcon" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v9a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-9h-2"/></symbol>
     <symbol id="starIcon" viewBox="0 0 24 24"><path d="M12 2.8l3 6 6.6 1-4.8 4.6 1.2 6.5-6-3-6 3 1.2-6.5-4.8-4.6 6.6-1Z"/></symbol>
     <symbol id="import" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 14v6h16v-6"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></symbol>
@@ -34,6 +37,7 @@
     <div class="brand"><img src="icon.svg" width="43" height="36" alt="">Git by Rail</div>
     <nav>
       <button class="plain" id="language">中文</button>
+      <button class="plain" id="shareDemo" data-title="share"><svg><use href="#shareIcon"/></svg><span data-t="share">Share demo</span></button>
       <button class="plain" data-dialog="guide"><svg><use href="#code"/></svg>README</button>
       <a class="button github" href="https://github.com/kkm6744/git-by-rail" target="_blank" rel="noopener noreferrer"><svg><use href="#starIcon"/></svg><span data-t="star">Star on GitHub</span></a>
     </nav>
@@ -112,6 +116,16 @@
     </section>
     <p id="error" role="alert"></p>
     <small data-t="privacy">The editor runs locally. Only publish activity patterns you want others to see.</small>
+  </dialog>
+  <dialog id="sharing" aria-labelledby="shareTitle" aria-describedby="shareInfo">
+    <div class="dialogTop"><h2 data-t="share" id="shareTitle">Share demo</h2><button class="icon" data-close data-title="close"><svg><use href="#close"/></svg></button></div>
+    <img id="sharePreview" alt="">
+    <p id="shareInfo" data-t="shareInfo">Visitors see sample data. The link includes only the scenery, speed and calendar setting. Your activity stays in this tab.</p>
+    <div class="snippet"><code id="shareLink"></code></div>
+    <div class="actions">
+      <button class="primary" data-copy="shareLink"><svg><use href="#copy"/></svg><span data-t="copyLink">Copy link</span></button>
+      <button id="sendDemo" hidden><svg><use href="#shareIcon"/></svg><span data-t="send">Share…</span></button>
+    </div>
   </dialog>
   <dialog id="guide" aria-labelledby="guideTitle">
     <div class="dialogTop"><h2 id="guideTitle" data-t="guide">Add to your README</h2><button class="icon" data-close data-title="close"><svg><use href="#close"/></svg></button></div>

@@ -3,7 +3,7 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 
 const modules = [
   'calendar', 'pixels', 'palettes', 'foreground', 'sky', 'valley', 'train',
-  'timetable', 'render', 'player', 'workflow', 'language', 'studio'
+  'timetable', 'render', 'player', 'workflow', 'language', 'demo', 'studio'
 ];
 
 function dataUrl(mime, source) {

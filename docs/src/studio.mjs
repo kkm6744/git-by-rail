@@ -4,16 +4,12 @@ import { render } from './render.mjs';
 import { Player } from './player.mjs';
 import { workflow, markdown } from './workflow.mjs';
 import { chinese, english } from './language.mjs';
+import { demoOptions, demoLink } from './demo.mjs';
 
 const element = id => document.getElementById(id);
 const select = query => Array.from(document.querySelectorAll(query));
 const query = new URLSearchParams(location.search);
-const theme = query.get('theme');
-const options = {
-  theme: Object.hasOwn(palettes, theme) ? theme : 'midnight',
-  speed: 'normal',
-  strip: query.get('strip') === '1'
-};
+const options = demoOptions(query);
 let calendar = demoCalendar();
 let source = 'sample';
 let zh = query.has('lang') ? query.get('lang') === 'zh' : navigator.language.startsWith('zh');
@@ -92,6 +88,7 @@ function timetable() {
 }
 
 function update(restart = false) {
+  element('speed').textContent = { slow: '0.67×', normal: '1×', fast: '1.54×' }[options.speed];
   element('picture').classList.toggle('with-strip', options.strip);
   element('strip').setAttribute('aria-pressed', options.strip);
   player.show(calendar.levels, options, restart);
@@ -217,6 +214,30 @@ function setupImport() {
   };
 }
 
+function setupSharing() {
+  const dialog = element('sharing');
+  const preview = element('sharePreview');
+  const link = element('shareLink');
+  element('shareDemo').onclick = () => {
+    link.textContent = demoLink(options);
+    preview.src = objectURL(render(demoCalendar().levels, options), 'image/svg+xml');
+    dialog.showModal();
+  };
+  dialog.onclose = () => {
+    URL.revokeObjectURL(preview.src);
+    preview.removeAttribute('src');
+  };
+  const send = element('sendDemo');
+  send.hidden = typeof navigator.share !== 'function';
+  send.onclick = async () => {
+    try {
+      await navigator.share({ title: 'Git by Rail', text: text('shareText'), url: link.textContent });
+    } catch (error) {
+      if (error.name !== 'AbortError') notify('shareFailed');
+    }
+  };
+}
+
 function setupDialogs() {
   element('markdown').textContent = markdown;
   for (const b of select('[data-dialog]')) b.onclick = () => {
@@ -242,6 +263,7 @@ function start() {
   buildThemes();
   setupImport();
   setupDialogs();
+  setupSharing();
   element('language').onclick = () => {
     zh = !zh;
     translate();
@@ -254,7 +276,6 @@ function start() {
   };
   element('speed').onclick = () => {
     options.speed = { slow: 'normal', normal: 'fast', fast: 'slow' }[options.speed];
-    element('speed').textContent = { slow: '0.67×', normal: '1×', fast: '1.54×' }[options.speed];
     update();
   };
   element('strip').onclick = () => {

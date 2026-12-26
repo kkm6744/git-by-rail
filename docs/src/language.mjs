@@ -1,4 +1,8 @@
 export const chinese = {
+  share: '分享演示', copyLink: '复制链接', send: '分享…',
+  shareInfo: '对方会看到模拟数据。链接只保留风景、速度和日历开关，不包含你导入的内容。',
+  shareText: '把 GitHub 贡献图变成一列像素火车。你最忙的那一周，会亮起几扇窗？',
+  shareFailed: '无法打开分享菜单，请复制链接。',
   strip: '在动画底部显示全年日历', stripName: '全年日历',
   star: '在 GitHub 加星', year: '这一年，', rail: '坐火车看。',
   intro: '一节车厢是一周，一扇窗是一天。越忙的日子，灯光越亮。',
@@ -32,6 +36,9 @@ export const chinese = {
 };
 
 export const english = {
+  share: 'Share demo',
+  shareText: 'Turn your GitHub contributions into a pixel train. How many windows light up in your busiest week?',
+  shareFailed: 'Sharing is unavailable. Copy the link instead.',
   strip: 'Show the full calendar in the SVG', stripName: 'Calendar',
   close: 'Close', restart: 'Restart', speed: 'Change speed', expand: 'Toggle fullscreen',
   seek: 'Seek', copy: 'Copy', username: 'GitHub username', midnight: 'Midnight', ember: 'Ember',

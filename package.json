@@ -1,0 +1,15 @@
+{
+  "name": "git-by-rail",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Turn a year of Git activity into an animated pixel train for your README.",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "bin": { "git-by-rail": "./cli.mjs" },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node tools/examples.mjs",
+    "offline": "node tools/offline.mjs"
+  }
+}

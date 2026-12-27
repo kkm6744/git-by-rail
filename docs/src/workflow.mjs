@@ -20,8 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - uses: kkm6744/git-by-rail@v1.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: kkm6744/git-by-rail@ddf1dc08471c3789b8ab2f34fe4eb7ee414034b1 # v1.1.0
         with:
           theme: ${theme}
           speed: ${speed}

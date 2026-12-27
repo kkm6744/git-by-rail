@@ -47,7 +47,7 @@ Run **Actions → Git by Rail → Run workflow** once. When `git-by-rail.svg` ap
 Already have a workflow? Add this step to an Ubuntu job with Node.js 20+ after checkout.
 
 ```yaml
-- uses: kkm6744/git-by-rail@v1.0.0
+- uses: kkm6744/git-by-rail@ddf1dc08471c3789b8ab2f34fe4eb7ee414034b1 # v1.1.0
   with:
     theme: aurora
     speed: normal

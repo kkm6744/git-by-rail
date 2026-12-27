@@ -47,7 +47,7 @@
 如果已经有工作流，在 Ubuntu 环境中准备好 Node.js 20 或更新版本，检出仓库后加入以下步骤。
 
 ```yaml
-- uses: kkm6744/git-by-rail@v1.0.0
+- uses: kkm6744/git-by-rail@ddf1dc08471c3789b8ab2f34fe4eb7ee414034b1 # v1.1.0
   with:
     theme: aurora
     speed: normal

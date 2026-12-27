@@ -16,6 +16,8 @@ Every carriage holds a week. Each window is a day. The busier the day, the brigh
 
 **Send a friend a train.** [Try a fast ride under the northern lights](https://kkm6744.github.io/git-by-rail/?theme=aurora&speed=fast&strip=1), pick a landscape and choose **Share demo**. The link carries only the scenery, speed and calendar setting. Your friend sees sample data, even after you import a real calendar.
 
+**Save a still.** [Try the snowy bridge](https://kkm6744.github.io/git-by-rail/?theme=aurora&strip=1), pick a week in the timetable, then click **PNG**. The train stops with that week on the bridge. You can change the scenery without losing your place. **Download SVG** still gives you the whole ride.
+
 ## Take it for a ride
 
 1. [Open the studio](https://kkm6744.github.io/git-by-rail/). Try a landscape or jump to any week in the timetable.

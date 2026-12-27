@@ -28,3 +28,5 @@ For a palette, edit `palettes.mjs`, add the picker entry in `studio.mjs`, add a 
 Run `node --test` and rebuild the offline editor. Check the narrow layout, both languages, playback, week selection and a downloaded image. Try an invalid date, then a valid one. A failed import should leave the previous train intact.
 
 If you find a data handling issue, describe it with a small synthetic example. Please keep personal histories and access tokens out of issues and pull requests.
+
+To check PNG exports with Chrome installed, run `npm install --no-save --package-lock=false playwright-core@1.66.1` and `node tools/check-frame.mjs` after the offline build. The check reads the pixels under weeks 1, 35 and 52 in the downloaded frames.

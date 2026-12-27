@@ -16,6 +16,7 @@ let zh = query.has('lang') ? query.get('lang') === 'zh' : navigator.language.sta
 let noticeTimer;
 const text = key => (zh ? chinese : english)[key];
 const player = new Player(element('player'), text);
+let selectedWeek = null;
 
 function notify(key) {
   const notice = element('notice');
@@ -33,7 +34,7 @@ function objectURL(data, type) {
 
 function download(data, type, name) {
   const link = document.createElement('a');
-  link.href = objectURL(data, type);
+  link.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type }));
   link.download = name;
   document.body.append(link);
   link.click();
@@ -55,10 +56,19 @@ function light(level) {
   return cell;
 }
 
+function labelWeek(index) {
+  selectedWeek = index;
+  const weeks = element('weeks');
+  weeks.querySelector('.selected')?.classList.remove('selected');
+  const selected = weeks.children[index];
+  selected?.classList.add('selected');
+  element('weekLabel').textContent = selected?.title ??
+    (calendar.start ? calendar.start + ' — ' + calendar.end : text('click'));
+}
+
 function timetable() {
   const { levels } = calendar;
   element('source').textContent = text(source);
-  element('weekLabel').textContent = calendar.start ? calendar.start + ' — ' + calendar.end : text('click');
   element('active').textContent = levels.filter(Boolean).length;
   let streak = 0;
   let best = 0;
@@ -79,15 +89,15 @@ function timetable() {
     button.append(...windows.map(light));
     button.onclick = () => {
       player.centerWeek(index);
-      weeks.querySelector('.selected')?.classList.remove('selected');
-      button.classList.add('selected');
-      element('weekLabel').textContent = label;
+      labelWeek(index);
     };
     weeks.append(button);
   }
+  labelWeek(selectedWeek);
 }
 
 function update(restart = false) {
+  if (restart) selectedWeek = null;
   element('speed').textContent = { slow: '0.67×', normal: '1×', fast: '1.54×' }[options.speed];
   element('picture').classList.toggle('with-strip', options.strip);
   element('strip').setAttribute('aria-pressed', options.strip);
@@ -112,7 +122,7 @@ function buildThemes() {
     button.onclick = () => {
       if (theme === options.theme) return;
       options.theme = theme;
-      update(true);
+      update(selectedWeek === null);
     };
     document.querySelector('.themes').append(button);
   }
@@ -264,6 +274,8 @@ function start() {
   setupImport();
   setupDialogs();
   setupSharing();
+  element('seek').addEventListener('input', () => labelWeek(null));
+  for (const id of ['toggle', 'reset']) element(id).addEventListener('click', () => labelWeek(null));
   element('language').onclick = () => {
     zh = !zh;
     translate();
@@ -285,6 +297,18 @@ function start() {
   element('save').onclick = () => {
     download(render(calendar.levels, options) + '\n', 'image/svg+xml', 'git-by-rail.svg');
     notify('saved');
+  };
+  const png = element('png');
+  png.onclick = async () => {
+    png.disabled = true;
+    try {
+      download(await player.snapshot(), 'image/png', 'git-by-rail.png');
+      notify('pngSaved');
+    } catch {
+      notify('pngFailed');
+    } finally {
+      png.disabled = false;
+    }
   };
   translate();
   update(true);

@@ -12,7 +12,7 @@ test('studio controls have translated text and accessible names', () => {
     assert.ok(chinese[key], key);
     if (kind === 'title') assert.ok(english[key], key);
   }
-  for (const key of ['shareText', 'shareFailed']) assert.ok(english[key] && chinese[key]);
+  for (const key of ['shareText', 'shareFailed', 'pngSaved', 'pngFailed']) assert.ok(english[key] && chinese[key]);
 });
 
 test('a shared demo preserves all scenery, speed and calendar combinations', () => {

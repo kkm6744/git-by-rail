@@ -16,6 +16,8 @@
 
 **送朋友一趟火车旅行。** [试乘极光快车](https://kkm6744.github.io/git-by-rail/?lang=zh&theme=aurora&speed=fast&strip=1)，选好风景后点「分享演示」。链接只保留风景、速度和日历开关。即使你导入了自己的记录，朋友打开时看到的也是模拟数据。
 
+**想留一张静态图？** [打开极光版](https://kkm6744.github.io/git-by-rail/?lang=zh&theme=aurora&strip=1)，在时刻表里点选一周，等那节车厢停在桥上，点「PNG」。换个风景也能停在同一周。「下载 SVG」仍会保存整段动画。
+
 ## 做一列自己的火车
 
 1. [打开网页](https://kkm6744.github.io/git-by-rail/?lang=zh)，选一种风景。点下方时刻表里的任意一周，火车就会停在那节车厢。

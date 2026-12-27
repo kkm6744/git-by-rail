@@ -45,6 +45,38 @@ export class Player {
     this.#setPlaying(this.#playing);
   }
 
+  async snapshot() {
+    const source = this.#panel.querySelector('#picture svg');
+    const still = source.cloneNode(true);
+    // A newly decoded animated SVG would start from the first carriage.
+    const copies = still.querySelectorAll('[class]');
+    source.querySelectorAll('[class]').forEach((node, i) => {
+      const style = getComputedStyle(node);
+      if (style.animationName === 'none') return;
+      const copy = copies[i];
+      copy.style.opacity = style.opacity;
+      copy.style.transform = style.transform;
+      copy.style.transformOrigin = style.transformOrigin;
+    });
+    still.querySelector('style')?.remove();
+    const xml = new XMLSerializer().serializeToString(still);
+    const url = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml' }));
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      canvas.getContext('2d').drawImage(image, 0, 0);
+      return await new Promise((resolve, reject) => {
+        canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('PNG unavailable')), 'image/png');
+      });
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
   centerWeek(index) {
     this.#setPlaying(false);
     this.#jump(weekPosition(index) / loopWidth);

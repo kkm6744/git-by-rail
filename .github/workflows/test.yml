@@ -30,7 +30,9 @@ jobs:
         with:
           username: octocat
           theme: alpine
-          strip: 'true'
+          ticket: 'true'
       - name: Check the resulting SVG
         if: github.event_name == 'workflow_dispatch'
-        run: grep -q 'class="cursor"' git-by-rail.svg
+        run: |
+          grep -q 'class="cursor"' git-by-rail.svg
+          grep -q 'ACTIVE WEEKS' git-by-rail.svg

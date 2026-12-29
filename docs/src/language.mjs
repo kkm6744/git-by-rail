@@ -1,5 +1,6 @@
 export const chinese = {
-  ticket: '保存车票',
+  ticket: '车票 PNG', ticketSvg: '动态车票 SVG',
+  dailyTicket: '每天生成带日期和统计的动态车票（英文）',
   png: '把当前画面保存为 PNG', pngSaved: '已保存当前画面。', pngFailed: '无法保存 PNG，请重试或下载 SVG。',
   share: '分享演示', copyLink: '复制链接', send: '分享…',
   shareInfo: '对方会看到模拟数据。链接只保留风景、速度和日历开关，不包含你导入的内容。',
@@ -19,7 +20,7 @@ export const chinese = {
   autoTip: '需要每天自动更新？点击顶部 README 获取 GitHub Actions 工作流。',
   privacy: '导入内容留在本机。发布前，请确认你愿意公开自己的活动规律。',
   guide: '放进你的 README', once: '直接使用',
-  onceText: '下载 SVG，命名为 git-by-rail.svg，放在 README.md 同级目录。把这行 Markdown 粘贴到 README.md 中。',
+  onceText: '下载列车或动态车票 SVG，命名为 git-by-rail.svg，放在 README.md 同级目录。把这行 Markdown 粘贴到 README.md 中。',
   daily: '每日自动更新',
   dailyText: '可选工作流每天读取仓库所有者的公开贡献图，需要写入权限来更新 git-by-rail.svg。它使用当前预览设置，不使用粘贴的内容。',
   dailySteps: '把文件保存到个人主页仓库的 .github/workflows/rail.yml，在 Actions 手动运行一次 Git by Rail，然后使用上面的 Markdown。',
@@ -38,7 +39,7 @@ export const chinese = {
 };
 
 export const english = {
-  ticket: 'Save ticket',
+  ticket: 'Ticket PNG', ticketSvg: 'Animated ticket SVG',
   png: 'Save this frame as PNG', pngSaved: 'Frame saved.', pngFailed: 'Could not save this frame. Try again or download the SVG.',
   share: 'Share demo',
   shareText: 'Turn your GitHub contributions into a pixel train. How many windows light up in your busiest week?',

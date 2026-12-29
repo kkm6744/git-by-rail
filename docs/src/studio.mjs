@@ -1,4 +1,4 @@
-import { activityStats } from './ticket.mjs';
+import { activityStats, ticketSvg } from './ticket.mjs';
 import { demoCalendar, fromCalendar, fromDates, today, validLogin, maxBytes } from './calendar.mjs';
 import { palettes } from './palettes.mjs';
 import { render } from './render.mjs';
@@ -102,7 +102,11 @@ function update(restart = false) {
   for (const button of select('[data-theme]')) {
     button.setAttribute('aria-pressed', button.dataset.theme === options.theme);
   }
-  element('recipe').textContent = workflow(options.theme, options.speed, options.strip);
+  updateRecipe();
+}
+
+function updateRecipe() {
+  element('recipe').textContent = workflow(options.theme, options.speed, options.strip, element('dailyTicket').checked);
 }
 
 function buildThemes() {
@@ -262,6 +266,7 @@ function setupDialogs() {
       notify('failed');
     }
   };
+  element('dailyTicket').onchange = updateRecipe;
   element('saveWorkflow').onclick = () => download(element('recipe').textContent, 'text/plain', 'rail.yml');
 }
 
@@ -293,6 +298,9 @@ function start() {
   element('save').onclick = () => {
     download(render(calendar.levels, options) + '\n', 'image/svg+xml', 'git-by-rail.svg');
     notify('saved');
+  };
+  element('ticketSvg').onclick = () => {
+    download(ticketSvg(calendar, options, zh) + '\n', 'image/svg+xml', 'rail-ticket.svg');
   };
   for (const id of ['png', 'ticket']) {
     const png = element(id);

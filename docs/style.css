@@ -202,4 +202,12 @@ summary { cursor: pointer; font-size: 14px; margin-top: 14px }
   #duration { display: none }
 }
 .ticketTitle { flex-wrap: wrap }
-#ticket { font-size: 14px; height: 36px; padding: 0 12px }
+.ticketExports, .dailyTicket { display: flex; align-items: center; gap: 8px }
+.ticketExports button { font-size: 14px; height: 36px; padding: 0 12px }
+#ticketSvg { color: var(--rust) }
+.dailyTicket { margin-top: 14px; cursor: pointer }
+.dailyTicket input { width: 17px; height: 17px; margin: 0; accent-color: var(--rust); flex: none }
+@media (max-width: 700px) {
+  .ticketExports { width: 100% }
+  .ticketExports button { flex: auto; min-width: 0; padding: 0 4px; height: 40px; font-size: 13px }
+}

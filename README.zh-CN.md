@@ -8,15 +8,13 @@
 
 [**在线制作**](https://kkm6744.github.io/git-by-rail/?lang=zh) · [每天自动更新](#每天自动更新) · [下载离线版](https://github.com/kkm6744/git-by-rail/releases/latest/download/git-by-rail.html) · [English](README.md)
 
-[![月夜里，一列蒸汽火车开过石桥，窗灯根据模拟数据点亮](media/midnight.svg)](https://kkm6744.github.io/git-by-rail/?lang=zh)
+[![极光车票示例，活跃 227 天，最长连续 17 天](media/ticket.svg)](https://kkm6744.github.io/git-by-rail/?lang=zh&theme=aurora&speed=fast&strip=1)
 
 </div>
 
 一节车厢是一周，一扇窗是一天。越忙的日子，灯光越亮。桥边还有一只围着红围巾的小猫，等你发现。
 
-**[领一张自己的 52 周车票](https://kkm6744.github.io/git-by-rail/?lang=zh&theme=aurora&strip=1)** · 导入记录，点选一周，再点「保存车票」。PNG 会显示这 52 周的日历、日期范围、活跃天数和最长连续天数。也可以先用示例试一张。
-
-[![极光车票示例，活跃 227 天，最长连续 17 天](media/ticket.png)](https://kkm6744.github.io/git-by-rail/?lang=zh&theme=aurora&strip=1)
+**[领一张自己的 52 周车票](https://kkm6744.github.io/git-by-rail/?lang=zh&theme=aurora&strip=1)** · 导入活动后，点「动态车票 SVG」下载会动的火车、同步日历和活动统计。想定格某一周，点选那一周再点「车票 PNG」。
 
 **送朋友一趟火车旅行。** [试乘极光快车](https://kkm6744.github.io/git-by-rail/?lang=zh&theme=aurora&speed=fast&strip=1)，选好风景后点「分享演示」。链接只保留风景、速度和日历开关。即使你导入了自己的记录，朋友打开时看到的也是模拟数据。
 
@@ -46,18 +44,18 @@
 
 ## 每天自动更新
 
-在[在线工具的 README 面板](https://kkm6744.github.io/git-by-rail/?lang=zh#readme)下载工作流，或直接复制 [rail.yml](rail.yml)。把它放进与你的 GitHub 用户名同名的公开个人主页仓库，路径为 `.github/workflows/rail.yml`。
+从[在线工具的 README 面板](https://kkm6744.github.io/git-by-rail/?lang=zh#readme)下载工作流，或直接复制 [rail.yml](rail.yml)。把它放进与你的 GitHub 用户名同名的公开个人主页仓库，路径为 `.github/workflows/rail.yml`。需要每日车票时，在面板勾选「每天生成带日期和统计的动态车票」或在工作流中设置 `ticket` 为 `'true'`。该选项默认关闭，启用后会自动附带全年日历。
 
 进入 **Actions → Git by Rail → Run workflow** 手动运行一次。等 `git-by-rail.svg` 出现后，粘贴上面的 Markdown。示例工作流计划在每天北京时间 12:17 检查更新，只有画面变化才会提交。需要启用 Actions，并允许工作流写入默认分支。无需个人访问令牌。
 
 如果已经有工作流，在 Ubuntu 环境中准备好 Node.js 20 或更新版本，检出仓库后加入以下步骤。
 
 ```yaml
-- uses: kkm6744/git-by-rail@ddf1dc08471c3789b8ab2f34fe4eb7ee414034b1 # v1.1.0
+- uses: kkm6744/git-by-rail@9d053292f39f5fb6c8e630bf539e7950bc462299 # ticket renderer
   with:
     theme: aurora
     speed: normal
-    strip: 'true'
+    ticket: 'true'
 ```
 
 这一步只生成 `git-by-rail.svg`，提交和发布由外层工作流完成。默认读取仓库所有者的公开个人贡献图。组织仓库或需要指定其他用户时，请设置 `username`。

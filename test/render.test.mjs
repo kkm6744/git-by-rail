@@ -59,5 +59,7 @@ test('unsupported options and malformed levels cannot reach the SVG', () => {
 test('downloadable workflow matches the checked-in example', () => {
   assert.equal(workflow('midnight', 'normal'), readFileSync('rail.yml', 'utf8'));
   assert.match(workflow('ember', 'slow', true), /strip: 'true'/);
+  assert.match(workflow('ember', 'fast', false, true), /ticket: 'true'/);
+  assert.match(workflow('alpine', 'slow'), /ticket: 'false'/);
   assert.throws(() => workflow('midnight', 'normal\nother: value'));
 });

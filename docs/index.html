@@ -72,7 +72,10 @@
         <h2 data-t="timetable">Timetable</h2>
         <span class="badge" id="source"></span>
         <button id="shuffleButton" class="plain"><svg><use href="#shuffle"/></svg><span data-t="shuffle">New sample</span></button>
-        <button id="ticket" data-t="ticket">Save ticket</button>
+        <div class="ticketExports">
+          <button id="ticketSvg" data-t="ticketSvg">Animated ticket SVG</button>
+          <button id="ticket" data-t="ticket">Ticket PNG</button>
+        </div>
       </div>
       <div class="ticketBody">
         <div class="calendar">
@@ -132,11 +135,12 @@
   <dialog id="guide" aria-labelledby="guideTitle">
     <div class="dialogTop"><h2 id="guideTitle" data-t="guide">Add to your README</h2><button class="icon" data-close data-title="close"><svg><use href="#close"/></svg></button></div>
     <h3 data-t="once">One-time export</h3>
-    <p data-t="onceText">Download the SVG, put it next to README.md as git-by-rail.svg and paste this Markdown.</p>
+    <p data-t="onceText">Download the train or the animated ticket, save it as git-by-rail.svg next to README.md and paste this Markdown.</p>
     <div class="snippet"><code id="markdown"></code><button data-copy="markdown" class="icon" data-title="copy"><svg><use href="#copy"/></svg></button></div>
     <h3 data-t="daily">Automatic updates</h3>
     <p data-t="dailyText">The optional workflow draws the repository owner’s public calendar daily. It needs write access to update git-by-rail.svg. It uses the current preview settings, never the pasted data.</p>
     <p data-t="dailySteps">Save the file as .github/workflows/rail.yml in your profile repo. Run Git by Rail in Actions once, then use the same Markdown.</p>
+    <label class="dailyTicket"><input id="dailyTicket" type="checkbox"><span data-t="dailyTicket">Include dates and stats on an animated ticket</span></label>
     <div class="actions"><button class="primary" id="saveWorkflow"><svg><use href="#download"/></svg>rail.yml</button>
       <button id="copyWorkflow" data-copy="recipe"><svg><use href="#copy"/></svg><span data-t="copyWorkflow">Copy workflow</span></button></div>
     <details><summary data-t="inspect">Inspect workflow</summary><pre id="recipe"></pre></details>

@@ -8,15 +8,13 @@
 
 [**Make your train**](https://kkm6744.github.io/git-by-rail/) · [Daily GitHub Action](#daily-github-action) · [Offline editor](https://github.com/kkm6744/git-by-rail/releases/latest/download/git-by-rail.html) · [简体中文](README.zh-CN.md)
 
-[![An animated steam train rolls across a moonlit lake. Its windows show a fictional year of Git activity.](media/midnight.svg)](https://kkm6744.github.io/git-by-rail/?theme=midnight)
+[![Sample rail ticket with a steam train, 227 active days and a 17-day streak](media/ticket.svg)](https://kkm6744.github.io/git-by-rail/?theme=aurora&speed=fast&strip=1)
 
 </div>
 
 Every carriage holds a week. Each window is a day. The busier the day, the brighter the light. Look for the little cat waiting at the bridge.
 
-**[Print your 52-week ticket](https://kkm6744.github.io/git-by-rail/?theme=aurora&strip=1)** · Import activity, pick a week and click **Save ticket**. The PNG includes your calendar, date range, active days and longest streak. Try it with the sample first.
-
-[![Sample rail ticket with a steam train, 227 active days and a 17-day streak](media/ticket.png)](https://kkm6744.github.io/git-by-rail/?theme=aurora&strip=1)
+**[Print your 52-week ticket](https://kkm6744.github.io/git-by-rail/?theme=aurora&strip=1)** · Choose **Animated ticket SVG** for a train that moves in sync with your calendar. To freeze a favorite week on the bridge, select the week and choose **Ticket PNG**.
 
 **Send a friend a train.** [Try a fast ride under the northern lights](https://kkm6744.github.io/git-by-rail/?theme=aurora&speed=fast&strip=1), pick a landscape and choose **Share demo**. The link carries only the scenery, speed and calendar setting. Your friend sees sample data, even after you import a real calendar.
 
@@ -46,18 +44,18 @@ Switch on **Calendar**. The pointer follows the carriage at the center of the br
 
 ## Daily GitHub Action
 
-For a profile that updates itself, [pick a theme and get the workflow](https://kkm6744.github.io/git-by-rail/#readme) or copy [rail.yml](rail.yml) to `.github/workflows/rail.yml` in your **profile repository** (the public repo named after your username).
+For a profile that updates itself, [pick a theme and get the workflow](https://kkm6744.github.io/git-by-rail/#readme) or copy [rail.yml](rail.yml) to `.github/workflows/rail.yml` in your **profile repository** (the public repo named after your username). Check the ticket option in the editor or set `ticket` to `'true'` in the workflow. Tickets always include the calendar. Leave it off for the original train and use `strip` to toggle the calendar.
 
 Run **Actions → Git by Rail → Run workflow** once. When `git-by-rail.svg` appears, embed it with the Markdown above. The example checks daily at 04:17 UTC and commits only when the file changes. It requires Actions and permission to push to the default branch. No personal access token is needed.
 
 Already have a workflow? Add this step to an Ubuntu job with Node.js 20+ after checkout.
 
 ```yaml
-- uses: kkm6744/git-by-rail@ddf1dc08471c3789b8ab2f34fe4eb7ee414034b1 # v1.1.0
+- uses: kkm6744/git-by-rail@9d053292f39f5fb6c8e630bf539e7950bc462299 # ticket renderer
   with:
     theme: aurora
     speed: normal
-    strip: 'true'
+    ticket: 'true'
 ```
 
 The action writes `git-by-rail.svg` in the workspace. Your workflow decides how to publish it. It defaults to the repository owner's public user calendar. Set `username` to a GitHub login for a different user or an organization-owned repository.

@@ -71,6 +71,7 @@ git clone https://github.com/kkm6744/git-by-rail.git
 cd git-by-rail
 node cli.mjs --demo > demo.svg
 node cli.mjs --user octocat --theme ember --strip > profile.svg
+node cli.mjs --demo --theme aurora --ticket > ticket.svg
 git -C /path/to/repo log --format=%as | node cli.mjs --stdin --theme alpine > local.svg
 ```
 
@@ -80,6 +81,7 @@ git -C /path/to/repo log --format=%as | node cli.mjs --stdin --theme alpine > lo
 | `--theme` | `midnight` 月夜（默认）、`alpine` 晴山、`ember` 落日、`aurora` 极光 |
 | `--speed` | `slow` 每圈 120 秒、`normal` 每圈 80 秒（默认）、`fast` 每圈 52 秒 |
 | `--strip` | 显示全年日历和同步指针 |
+| `--ticket` | 导出带起止日期、同步日历、活跃天数、最长连续天数和活跃周数的车票 |
 | `--still` | 静态首帧，配合 `--strip` 可以保留全年信息 |
 | `--end 2025-12-31` | 指定日期输入模式的截止日，默认取 UTC 当天 |
 
@@ -88,7 +90,7 @@ git -C /path/to/repo log --format=%as | node cli.mjs --stdin --theme alpine > lo
 - 全年由四列各 13 节车厢的列车依次驶过。每节靠近车头的窗户代表本周第一天。日历每列从上到下读，列从左到右排列。
 - GitHub 模式保留[公开贡献图](https://github.com/users/octocat/contributions)最后 364 个连续日期的五档亮度。网页结构可能变化，导入器会拒绝不完整的日历。完整但没有活动的日历可以正常生成夜车。
 - 本地模式每行一个 `YYYY-MM-DD` 作者日期，同一天出现几次就计几次。零次不亮，其余按 `ceil(4 × log(1 + 当天次数) / log(1 + 峰值))` 分档。两种方式的统计口径不同。
-- 在线工具在页面内处理文件。主动打开贡献图会跳转至 GitHub。命令行和 Action 在线读取公开日历时不携带登录凭证。导出的图不含用户名、原始日期、提交说明和仓库名，但亮灯的分布仍能反映活动规律。请只分享你愿意公开的部分。
+- 在线工具在页面内处理文件。主动打开贡献图会跳转至 GitHub。命令行和 Action 在线读取公开日历时不携带登录凭证。车票会显示起止日期和活动统计。所有导出图的亮灯分布都能反映活动规律，图中不含用户名、提交说明和仓库名。请只分享你愿意公开的部分。
 - README 中的动画全部使用固定种子生成的模拟数据。系统开启减少动态效果时，动画默认只显示首帧。
 
 运行 `node --test` 测试，运行 `node tools/offline.mjs` 生成单文件离线编辑器。欢迎阅读[贡献指南](CONTRIBUTING.md)，画一条新的风景线。

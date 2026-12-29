@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util';
 import { demoCalendar, fromCalendar, fromDates, maxBytes, validLogin } from './docs/src/calendar.mjs';
+import { ticketSvg } from './docs/src/ticket.mjs';
 import { render } from './docs/src/render.mjs';
 
 const help = `Git by Rail • an animated SVG on standard output
@@ -21,6 +22,7 @@ Options
   --theme NAME   midnight (default), alpine, ember, aurora
   --speed NAME   slow, normal (default), fast
   --strip        Include a synchronized calendar
+  --ticket       Frame the train with dates, calendar and activity statistics
   --still        Draw a single frame without animation
   --help         Show this message`;
 
@@ -52,7 +54,7 @@ async function main() {
   const flag = { type: 'boolean' };
   const { values } = parseArgs({ options: {
     user: string, demo: flag, stdin: flag, calendar: flag, end: string,
-    theme: string, speed: string, still: flag, strip: flag, help: flag
+    theme: string, speed: string, still: flag, strip: flag, ticket: flag, help: flag
   } });
   if (values.help) return console.log(help);
   if (['user', 'demo', 'stdin', 'calendar'].filter(key => values[key] !== undefined).length !== 1) {
@@ -64,7 +66,7 @@ async function main() {
   else if (values.stdin) data = fromDates(await read(process.stdin), values.end);
   else if (values.calendar) data = fromCalendar(await read(process.stdin));
   else data = await publicCalendar(values.user);
-  console.log(render(data.levels, values));
+  console.log(values.ticket ? ticketSvg(data, values) : render(data.levels, values));
 }
 
 main().catch(error => {

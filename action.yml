@@ -21,6 +21,10 @@ inputs:
     description: Include the synchronized calendar
     required: false
     default: 'false'
+  ticket:
+    description: Include dates, a synchronized calendar and activity statistics
+    required: false
+    default: 'false'
 runs:
   using: composite
   steps:
@@ -30,6 +34,7 @@ runs:
         RAIL_USER: ${{ inputs.username }}
         RAIL_THEME: ${{ inputs.theme }}
         RAIL_STRIP: ${{ inputs.strip }}
+        RAIL_TICKET: ${{ inputs.ticket }}
         RAIL_SPEED: ${{ inputs.speed }}
       run: |
         set -euo pipefail
@@ -40,6 +45,11 @@ runs:
           true) args+=(--strip) ;;
           false) ;;
           *) echo "strip must be true or false" >&2; exit 1 ;;
+        esac
+        case "$RAIL_TICKET" in
+          true) args+=(--ticket) ;;
+          false) ;;
+          *) echo "ticket must be true or false" >&2; exit 1 ;;
         esac
         node "$GITHUB_ACTION_PATH/cli.mjs" --user "$RAIL_USER" --theme "$RAIL_THEME" --speed "$RAIL_SPEED" "${args[@]}" > "$temp"
         test -s "$temp"

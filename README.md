@@ -71,6 +71,7 @@ git clone https://github.com/kkm6744/git-by-rail.git
 cd git-by-rail
 node cli.mjs --demo > demo.svg
 node cli.mjs --user octocat --theme ember --strip > profile.svg
+node cli.mjs --demo --theme aurora --ticket > ticket.svg
 ```
 
 For local history, pipe only the author dates. To revisit a past year, add `--end 2025-12-31`.
@@ -85,6 +86,7 @@ git -C /path/to/repo log --format=%as | node cli.mjs --stdin --theme alpine > lo
 | `--theme` | `midnight` (default), `alpine`, `ember`, `aurora` |
 | `--speed` | `slow` (120 s), `normal` (80 s), `fast` (52 s) per loop |
 | `--strip` | Add the year and a moving pointer below the bridge |
+| `--ticket` | Add the date range, animated calendar, active days, best streak and active weeks |
 | `--still` | Export the opening frame. Combine with `--strip` to keep all 52 weeks visible. |
 
 ### What the lights mean
@@ -94,7 +96,7 @@ git -C /path/to/repo log --format=%as | node cli.mjs --stdin --theme alpine > lo
 - Git mode reads one `YYYY-MM-DD` per commit. The window ends today (UTC) unless you choose another date. Dark means zero. Positive counts are scaled with `ceil(4 × log(1 + count) / log(1 + peak))`. Git dates and profile contributions measure different things.
 - All examples in this README use a repeatable fictional year. Reduced-motion settings show the opening frame.
 
-**Privacy.** The editor processes imports in memory. Opening a profile calendar takes you to GitHub. The CLI and Action request that page without credentials only in profile mode. Exported images encode activity levels, so they can reveal patterns, even without a login, raw dates, commit messages or repository names. Share only what you mean to show.
+**Privacy.** The editor processes imports in memory. Opening a profile calendar takes you to GitHub. The CLI and Action request that page without credentials only in profile mode. Tickets include the start and end dates and summary counts. All exports encode daily activity levels and can reveal patterns. They omit logins, commit messages and repository names. Share only what you mean to show.
 
 ## Build a new route
 

@@ -1,3 +1,4 @@
+import { activityStats } from './ticket.mjs';
 import { demoCalendar, fromCalendar, fromDates, today, validLogin, maxBytes } from './calendar.mjs';
 import { palettes } from './palettes.mjs';
 import { render } from './render.mjs';
@@ -69,13 +70,8 @@ function labelWeek(index) {
 function timetable() {
   const { levels } = calendar;
   element('source').textContent = text(source);
-  element('active').textContent = levels.filter(Boolean).length;
-  let streak = 0;
-  let best = 0;
-  for (const level of levels) {
-    streak = level ? streak + 1 : 0;
-    best = Math.max(streak, best);
-  }
+  const { active, best } = activityStats(levels);
+  element('active').textContent = active;
   element('streak').textContent = best;
   element('lights').replaceChildren(...[0, 1, 2, 3, 4].map(light));
   const weeks = element('weeks');
@@ -298,18 +294,21 @@ function start() {
     download(render(calendar.levels, options) + '\n', 'image/svg+xml', 'git-by-rail.svg');
     notify('saved');
   };
-  const png = element('png');
-  png.onclick = async () => {
-    png.disabled = true;
-    try {
-      download(await player.snapshot(), 'image/png', 'git-by-rail.png');
-      notify('pngSaved');
-    } catch {
-      notify('pngFailed');
-    } finally {
-      png.disabled = false;
-    }
-  };
+  for (const id of ['png', 'ticket']) {
+    const png = element(id);
+    png.onclick = async () => {
+      png.disabled = true;
+      try {
+        const ticket = id === 'ticket' ? { calendar, lights: palettes[options.theme].lights, zh } : null;
+        download(await player.snapshot(ticket), 'image/png', ticket ? 'rail-ticket.png' : 'git-by-rail.png');
+        notify('pngSaved');
+      } catch {
+        notify('pngFailed');
+      } finally {
+        png.disabled = false;
+      }
+    };
+  }
   translate();
   update(true);
   if (location.hash === '#import') element('importer').showModal();

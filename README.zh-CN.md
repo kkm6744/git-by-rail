@@ -14,6 +14,10 @@
 
 一节车厢是一周，一扇窗是一天。越忙的日子，灯光越亮。桥边还有一只围着红围巾的小猫，等你发现。
 
+**[领一张自己的 52 周车票](https://kkm6744.github.io/git-by-rail/?lang=zh&theme=aurora&strip=1)** · 导入记录，点选一周，再点「保存车票」。PNG 会显示这 52 周的日历、日期范围、活跃天数和最长连续天数。也可以先用示例试一张。
+
+[![极光车票示例，活跃 227 天，最长连续 17 天](media/ticket.png)](https://kkm6744.github.io/git-by-rail/?lang=zh&theme=aurora&strip=1)
+
 **送朋友一趟火车旅行。** [试乘极光快车](https://kkm6744.github.io/git-by-rail/?lang=zh&theme=aurora&speed=fast&strip=1)，选好风景后点「分享演示」。链接只保留风景、速度和日历开关。即使你导入了自己的记录，朋友打开时看到的也是模拟数据。
 
 **想留一张静态图？** [打开极光版](https://kkm6744.github.io/git-by-rail/?lang=zh&theme=aurora&strip=1)，在时刻表里点选一周，等那节车厢停在桥上，点「PNG」。换个风景也能停在同一周。「下载 SVG」仍会保存整段动画。

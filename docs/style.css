@@ -201,3 +201,5 @@ summary { cursor: pointer; font-size: 14px; margin-top: 14px }
   .controls { gap: 4px }
   #duration { display: none }
 }
+.ticketTitle { flex-wrap: wrap }
+#ticket { font-size: 14px; height: 36px; padding: 0 12px }

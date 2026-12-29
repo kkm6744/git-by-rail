@@ -14,6 +14,10 @@
 
 Every carriage holds a week. Each window is a day. The busier the day, the brighter the light. Look for the little cat waiting at the bridge.
 
+**[Print your 52-week ticket](https://kkm6744.github.io/git-by-rail/?theme=aurora&strip=1)** · Import activity, pick a week and click **Save ticket**. The PNG includes your calendar, date range, active days and longest streak. Try it with the sample first.
+
+[![Sample rail ticket with a steam train, 227 active days and a 17-day streak](media/ticket.png)](https://kkm6744.github.io/git-by-rail/?theme=aurora&strip=1)
+
 **Send a friend a train.** [Try a fast ride under the northern lights](https://kkm6744.github.io/git-by-rail/?theme=aurora&speed=fast&strip=1), pick a landscape and choose **Share demo**. The link carries only the scenery, speed and calendar setting. Your friend sees sample data, even after you import a real calendar.
 
 **Save a still.** [Try the snowy bridge](https://kkm6744.github.io/git-by-rail/?theme=aurora&strip=1), pick a week in the timetable, then click **PNG**. The train stops with that week on the bridge. You can change the scenery without losing your place. **Download SVG** still gives you the whole ride.

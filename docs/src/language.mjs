@@ -1,4 +1,5 @@
 export const chinese = {
+  ticket: '保存车票',
   png: '把当前画面保存为 PNG', pngSaved: '已保存当前画面。', pngFailed: '无法保存 PNG，请重试或下载 SVG。',
   share: '分享演示', copyLink: '复制链接', send: '分享…',
   shareInfo: '对方会看到模拟数据。链接只保留风景、速度和日历开关，不包含你导入的内容。',
@@ -37,6 +38,7 @@ export const chinese = {
 };
 
 export const english = {
+  ticket: 'Save ticket',
   png: 'Save this frame as PNG', pngSaved: 'Frame saved.', pngFailed: 'Could not save this frame. Try again or download the SVG.',
   share: 'Share demo',
   shareText: 'Turn your GitHub contributions into a pixel train. How many windows light up in your busiest week?',
